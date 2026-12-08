@@ -19,9 +19,9 @@
 # The profile defaults to the workspace's current branch. Shortcuts: git go-dev / git go-test
 # (any run adds them to the clone's git config)
 #
-# Every repository is on GitLab (hrl_software/steve-moma, `url` in the .repos files) and on GitHub
-# (`github`), except steve_wbc, steve_manipulation and steve_grasping, which are only on GitHub
-# (`url`, no `github`). The dev profile (contributors) fetches from and pushes to GitLab only; the
+# Every repository is on GitLab (`url` in the .repos files) and on GitHub (`github`). On GitLab most
+# are in hrl_software/steve-moma; steve_wbc, steve_manipulation and steve_grasping are in
+# hrl_software/steve-vis-mpc. The dev profile (contributors) fetches from and pushes to GitLab only; the
 # owner copies it to GitHub with `mirror dev`. The test profile fetches from $REPOS_HOST (gitlab or
 # github, default github) and pushes to both. sync moves every clone to its profile's host.
 #
