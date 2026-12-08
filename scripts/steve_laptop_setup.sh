@@ -7,10 +7,15 @@
 #   2. ROS / DDS: ~/.ros/fastdds_steve.xml (steve_hardware_bringup/config/fastdds_remote_pc.xml:
 #      unicast discovery, the lab Wi-Fi blocks multicast) and ~/.ros/steve_dds.sh (ROS_DOMAIN_ID 69;
 #      picks Ethernet when the cable is in, else Wi-Fi), sourced from ~/.bashrc.
-#   3. Check: lease on the wired port, ping the robot.
+#   3. Stay awake: closing the lid and idling never suspend the laptop (a WBC run or the web GUI
+#      keeps going with the lid shut). Needs sudo: /etc/systemd/logind.conf.d/steve-lid-ignore.conf,
+#      plus GNOME's idle suspend off on battery and mains.
+#   4. Check: lease on the wired port, ping the robot.
 #
 # Usage:  ./scripts/steve_laptop_setup.sh [wired interface]     (default: the first Ethernet device)
 #         ./scripts/steve_laptop_setup.sh --dds-only             (skip the network connection)
+#         ./scripts/steve_laptop_setup.sh --no-keep-awake        (leave lid / suspend settings alone)
+# The GUI from another computer: ./scripts/steve_gui_remote.sh user@host
 # Safe to run again: it updates what is there.
 
 set -euo pipefail
@@ -32,13 +37,17 @@ warn() { echo "   ${YELLOW}$*${RESET}"; }
 err()  { echo "   ${RED}$*${RESET}"; }
 
 dds_only=0
+keep_awake=1
 iface=""
-case "${1:-}" in
-  -h|--help) awk 'NR > 1 && !/^#/ { exit } NR > 1 { sub(/^# ?/, ""); print }' "${BASH_SOURCE[0]}"; exit 0 ;;
-  --dds-only) dds_only=1 ;;
-  "") ;;
-  *) iface=$1 ;;
-esac
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) awk 'NR > 1 && !/^#/ { exit } NR > 1 { sub(/^# ?/, ""); print }' "${BASH_SOURCE[0]}"; exit 0 ;;
+    --dds-only) dds_only=1 ;;
+    --no-keep-awake) keep_awake=0 ;;
+    -*) err "unknown option $arg (see --help)"; exit 1 ;;
+    *) iface=$arg ;;
+  esac
+done
 
 # ── 1. Ethernet (DHCP from the robot) ─────────────────────────────────────────────────────────
 if [ "$dds_only" -eq 0 ]; then
@@ -111,7 +120,32 @@ else
   ok "~/.bashrc already set up"
 fi
 
-# ── 3. Summary ──────────────────────────────────────────────────────────────────────────────────
+# ── 3. Stay awake with the lid closed ──────────────────────────────────────────────────────────
+if [ "$keep_awake" -eq 1 ]; then
+  info "Lid closed / idle: no suspend"
+  lid_conf=/etc/systemd/logind.conf.d/steve-lid-ignore.conf
+  lid_want=$'[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\nHandleLidSwitchDocked=ignore'
+  if [ "$(cat "$lid_conf" 2>/dev/null)" = "$lid_want" ]; then
+    ok "$lid_conf already there"
+  elif sudo mkdir -p "$(dirname "$lid_conf")" && printf '%s\n' "$lid_want" | sudo tee "$lid_conf" >/dev/null; then
+    # HUP reloads logind's settings; a restart of systemd-logind can end the desktop session
+    sudo systemctl kill -s HUP systemd-logind && ok "lid switch ignored ($lid_conf)"
+  else
+    warn "could not write $lid_conf (sudo?): closing the lid still suspends"
+  fi
+  lid_now=$(busctl get-property org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager \
+            HandleLidSwitch 2>/dev/null | awk '{ gsub(/"/, "", $2); print $2 }')
+  [ -z "$lid_now" ] || [ "$lid_now" = ignore ] || warn "logind still reports HandleLidSwitch=$lid_now (reboot to apply)"
+  if command -v gsettings >/dev/null && gsettings list-keys org.gnome.settings-daemon.plugins.power >/dev/null 2>&1; then
+    for k in sleep-inactive-ac-type sleep-inactive-battery-type; do
+      gsettings set org.gnome.settings-daemon.plugins.power "$k" nothing
+    done
+    ok "GNOME idle suspend off (battery and mains); the screen still blanks"
+  fi
+  echo "   Undo: sudo rm $lid_conf && sudo systemctl kill -s HUP systemd-logind"
+fi
+
+# ── 4. Summary ──────────────────────────────────────────────────────────────────────────────────
 info "Done"
 ping -c 1 -W 1 "$ROBOT_WIFI" >/dev/null 2>&1 && ok "robot Wi-Fi $ROBOT_WIFI answers too" || true
 echo "   Open a NEW terminal (it prints Ethernet or Wi-Fi), then:  ros2 daemon stop && ros2 topic list"
