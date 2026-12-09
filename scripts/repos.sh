@@ -14,16 +14,15 @@
 #   push     push every repo (and submodule) that has local commits on its branch
 #   mirror   copy all branches and tags of every repository (workspace, packages of both profiles,
 #            steve_essentials' submodules) from the fetch host to the other one; branches that
-#            diverged are reported, never overwritten. `mirror dev` copies GitLab -> GitHub (the
-#            contributors' dev work), `mirror test` GitHub -> GitLab
+#            diverged are reported, never overwritten. Always GitLab -> GitHub.
 # The profile defaults to the workspace's current branch. Shortcuts: git go-dev / git go-test
 # (any run adds them to the clone's git config)
 #
 # Every repository is on GitLab (`url` in the .repos files) and on GitHub (`github`). On GitLab most
 # are in hrl_software/steve-moma; steve_wbc, steve_manipulation and steve_grasping are in
 # hrl_software/steve-vis-mpc. The dev profile (contributors) fetches from and pushes to GitLab only; the
-# owner copies it to GitHub with `mirror dev`. The test profile fetches from $REPOS_HOST (gitlab or
-# github, default github) and pushes to both. sync moves every clone to its profile's host.
+# owner copies it to GitHub with `mirror`. The test profile also fetches from GitLab, and pushes to
+# both. sync points every clone's origin at GitLab.
 #
 # Only plain git is needed. The .repos files are also vcstool-compatible.
 
@@ -426,17 +425,9 @@ main() {
   git -C "$WS_DIR" config alias.go-dev '!./scripts/repos.sh sync dev'
   git -C "$WS_DIR" config alias.go-test '!./scripts/repos.sh sync test'
 
-  # dev (contributors) works on GitLab only; the owner mirrors it to GitHub (mirror dev). test
-  # fetches from $REPOS_HOST, default GitHub, and pushes to both.
-  if [ "$PROFILE" = dev ]; then
-    HOST=gitlab
-  else
-    HOST=${REPOS_HOST:-github}
-  fi
-  case "$HOST" in
-    gitlab|github) ;;
-    *) echo "REPOS_HOST must be gitlab or github, not '$HOST'" >&2; exit 1 ;;
-  esac
+  # Every profile fetches from GitLab. dev (contributors) also pushes to GitLab only; test pushes
+  # to both. The owner mirrors GitLab to GitHub (mirror).
+  HOST=gitlab
 
   echo "${BOLD}Profile: $PROFILE${RESET} ($(basename "$REPOS_FILE")), fetching from $HOST, pushing to $([ "$PROFILE" = dev ] && echo "GitLab only" || echo both)"
 

@@ -1,7 +1,7 @@
 # Package repositories cloned into src/ (vcstool-compatible).
-# `url` is the GitLab repository, `github` its GitHub copy: repos.sh fetches from one host (the one the
-# workspace was cloned from, or $REPOS_HOST) and pushes to both. An entry without `github` is only on
-# that one `url`. `version` is the branch each package tracks. Change it here to switch branches.
+# `url` is the GitLab repository, `github` its GitHub copy: repos.sh always fetches from GitLab and
+# pushes to both. An entry without `github` is only on GitLab.
+# `version` is the branch each package tracks. Change it here to switch branches.
 # Sync with:  ./scripts/repos.sh sync test   (or: git go-test)
 repositories:
   steve_perception:
