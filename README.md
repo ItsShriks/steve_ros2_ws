@@ -217,6 +217,8 @@ It creates the NetworkManager connection `steve-robot` on the wired port (DHCP f
 
 **Web GUI, one command on macOS or Ubuntu**: `./scripts/steve_gui.sh [web_gui options]` sets up the environment itself (Mac: the pixi environment with the `install_mac` overlay, after `pixi run build-mac`; Ubuntu: `/opt/ros/humble` + `install/setup.bash`, after `colcon build`), starts `web_gui` and opens `http://localhost:8080` in the browser (`NO_BROWSER=1` to skip). If a GUI already runs on that port it only opens the page.
 
+**Real-robot trials from the web GUI**: method presets (MT, B1–B3, A3, A2+3), a shuffled trial plan per object, recording and a ✓/✗ outcome per run; `../notes/thesis.sh tally ../runs/real` counts them. See [steve_wbc README → Web GUI](src/steve_wbc/README.md#web-gui-web_gui); the day-by-day how-to is `../notes/tasks.md`.
+
 **Web GUI on another computer** (e.g. one on the university network, which cannot reach the lab's `10.7.4.x`): on the laptop with the robot cable, `./scripts/steve_gui_remote.sh <user>@<other computer>` opens an SSH tunnel to it; then open `http://localhost:8080` over there. Plugging the cable in later: restart `web_gui` so it picks up the Ethernet link. Details (routes, no-link checks, lid): [steve_hardware_bringup README → Remote PC](src/steve_hardware_bringup/README.md#remote-pc-rviz-wbc-web-gui--ethernet-or-wi-fi).
 
 **ROS domain: `ROS_DOMAIN_ID=69`** for everyone working with Steve (the robot, the `dev` and `test` profiles, every PC and container). Nodes on another domain do not see the robot's topics. The robot sets it in `~/.bashrc` and `~/ROS_AUTOSTART.sh` (bringup at boot); on a PC, set it in every terminal (or `~/.bashrc`):
