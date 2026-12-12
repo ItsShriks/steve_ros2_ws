@@ -113,3 +113,4 @@ src/*
 build_mac/
 install_mac/
 log_mac/
+runs
