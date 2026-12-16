@@ -157,10 +157,22 @@ sync_submodules() {
   return "$failed_sub"
 }
 
+# Python byte-code (__pycache__/, *.pyc) that a branch still tracks is rewritten by every run, so the
+# clone always looked modified and sync refused to switch / fast-forward. Such changes are never
+# work: throw them away (only tracked byte-code files, nothing else).
+discard_bytecode_changes() {
+  local dir=$1 files
+  files=$(git -C "$dir" ls-files -m | grep -E '(^|/)__pycache__/|\.pyc$' || true)
+  [ -z "$files" ] && return 0
+  printf '%s\n' "$files" | git -C "$dir" checkout --quiet --pathspec-from-file=- --
+  warn "discarded changes to $(printf '%s\n' "$files" | wc -l) tracked Python byte-code file(s)"
+}
+
 # Switches an existing clone to <branch> and fast-forwards it to origin/<branch>.
 sync_repo_dir() {
   local dir=$1 branch=$2
 
+  discard_bytecode_changes "$dir"
   local current
   current=$(git -C "$dir" branch --show-current)
   if [ "$current" != "$branch" ]; then
