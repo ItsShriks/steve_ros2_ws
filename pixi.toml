@@ -10,7 +10,7 @@ gripper-camera = "bash scripts/mac_gripper_camera.sh"
 gripper-rviz = "DYLD_LIBRARY_PATH=$STEVE_MAC_LIBS ros2 launch scripts/mac_gripper_rviz.launch.py"
 wbc-dry = "DYLD_LIBRARY_PATH=$STEVE_MAC_LIBS ros2 launch steve_wbc steve_figure8_wbc.launch.py use_sim_time:=false launch_bringup:=false dry_run:=true"
 wbc-figure8 = "DYLD_LIBRARY_PATH=$STEVE_MAC_LIBS ros2 launch steve_wbc steve_figure8_wbc.launch.py use_sim_time:=false launch_bringup:=false amplitude:=0.05 frequency:=0.2 loops:=1 'extra_args:=--max_base_v 0.05 --max_base_w 0.1 --max_arm_vel 0.3 --lock_yaw'"
-build-mac = "colcon --log-base log_mac build --base-paths src/steve_essentials/neo_msgs2 src/steve_manipulation src/steve_simulation src/steve_wbc --build-base build_mac --install-base install_mac --cmake-args -DBUILD_TESTING=OFF '-DCMAKE_INSTALL_RPATH=@loader_path;@loader_path/../../..'"
+build-mac = "colcon --log-base log_mac build --base-paths src/steve_essentials/neo_msgs2 src/steve_manipulation src/steve_simulation src/steve_hardware_bringup src/steve_grasping src/steve_perception src/steve_wbc --build-base build_mac --install-base install_mac --cmake-args -DBUILD_TESTING=OFF '-DCMAKE_INSTALL_RPATH=@loader_path;@loader_path/../../..'"
 robot-rviz = "rviz2 -d scripts/mac_gripper_camera.rviz"
 
 [dependencies]

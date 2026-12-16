@@ -54,7 +54,7 @@ case "$(uname -s)" in
     command -v pixi >/dev/null || die "pixi not found: install it (https://pixi.sh), then run scripts/mac_pixi_setup.sh"
     [ -f "$WS/install_mac/setup.bash" ] || die "no Mac build in $WS/install_mac: run \`pixi run build-mac\` first"
     # the pixi environment in this shell: ROS 2, the DDS setup and the install_mac overlay ([activation] in pixi.toml)
-    hook=$(cd "$WS" && pixi shell-hook --manifest-path "$WS/pixi.toml" --shell bash) || die "pixi shell-hook failed"
+    hook=$(cd "$WS" && pixi shell-hook --manifest-path "$WS/pixi.toml" --shell bash --no-completions) || die "pixi shell-hook failed"
     set +u; eval "$hook"; set -u
     # the overlay's message libraries; pixi drops DYLD_* (SIP), so mac_overlay.sh keeps them in STEVE_MAC_LIBS
     export DYLD_LIBRARY_PATH="${STEVE_MAC_LIBS:-}${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
