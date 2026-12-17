@@ -8,10 +8,16 @@
 
 This workspace provides a complete software stack for the **Steve Butler** robot, supporting both high-fidelity Gazebo simulation and real hardware deployment. The robot features:
 - **Neobotix MMO-700** omnidirectional mobile base
-- **UR5e robotic arm** with Robotiq gripper
-- **L515 RealSense camera** on a custom pan-tilt unit
+- **UR5e robotic arm** with a Robotiq 2F-85 gripper and a RealSense D435i wrist camera
 - **Dual SICK LiDAR sensors** for 360° obstacle detection
+- **Logitech F710 joystick** for the base, the arm, the gripper and a bringup restart
+- (the L515 pan-tilt tower is off the robot since 2026-12-16)
 - **Autonomous Navigation & SLAM** using the Nav2 stack
+
+> **Joystick changed on 2026-12-16.** Besides driving the base (RB), the pad now moves the arm and the
+> gripper (LB combinations) and restarts the bringup (Back + Start, 3 s). Read the button table in the
+> [steve_hardware_bringup README → Joystick](src/steve_hardware_bringup/README.md#joystick-logitech-f710)
+> before you touch the pad.
 
 ---
 
@@ -158,7 +164,7 @@ Natural language command understanding and grounding to robot actions, enabling 
 
 ### `steve_hardware_bringup`
 **Robot Startup**  
-Scripts and launch files for initializing the physical robot hardware. Managed automatically via `ROS_AUTOSTART.sh`.  
+Scripts and launch files for initializing the physical robot hardware. Started automatically via `ROS_AUTOSTART.sh` (screen `bringup`): base, LiDARs, UR5e driver with `ur_autostart` (power on, brake release, control script, no pendant program), the 2F-85 gripper bridge and the joystick (base, arm poses, gripper, bringup restart).  
 [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_hardware_bringup) · [GitHub](https://github.com/ItsShriks/steve_hardware_bringup)
 
 ### `steve_manipulation`
@@ -206,6 +212,8 @@ When connecting to the physical robot (Ubuntu 20/22):
 - **Ethernet Port**: `192.168.60.90` (DHCP)
 
 Configure your network settings to match the robot's subnet for proper communication.
+
+**Plug the Ethernet cable in before the robot's bringup starts** (or restart the bringup afterwards: Back + Start for 3 s on the joystick). Fast DDS only uses the interfaces that existed when a node started, so a laptop on a cable plugged in later sees no robot topics.
 
 **New laptop (Ubuntu 22.04 + ROS 2 Humble):** after cloning and `./scripts/repos.sh`, run once
 
