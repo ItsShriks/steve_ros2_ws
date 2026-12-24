@@ -10,12 +10,13 @@ This workspace provides a complete software stack for the **Steve Butler** robot
 - **Neobotix MMO-700** omnidirectional mobile base
 - **UR5e robotic arm** with a Robotiq 2F-85 gripper and a RealSense D435i wrist camera
 - **Dual SICK LiDAR sensors** for 360° obstacle detection
-- **Logitech F710 joystick** for the base, the arm, the gripper and a bringup restart
+- **Logitech F710 joystick** for the base, the arm, the gripper, grasp runs and a bringup restart
 - (the L515 pan-tilt tower is off the robot since 2026-12-16)
 - **Autonomous Navigation & SLAM** using the Nav2 stack
 
 > **Joystick changed on 2026-12-16.** Besides driving the base (RB), the pad now moves the arm and the
-> gripper (LB combinations) and restarts the bringup (Back + Start, 3 s). Read the button table in the
+> gripper (LB combinations) and restarts the bringup (Back + Start, 3 s). Since 2026-12-24 it can also start
+> grasp runs (Start + a colour button; the robot then moves on its own). Read the button table in the
 > [steve_hardware_bringup README → Joystick](src/steve_hardware_bringup/README.md#joystick-logitech-f710)
 > before you touch the pad.
 
