@@ -49,8 +49,3 @@ repositories:
     url: git@gitlab.igg.uni-bonn.de:hrl_software/steve-vis-mpc/steve_grasping.git
     github: git@github.com:ItsShriks/steve_grasping.git
     version: test
-  steve_command_grounding:
-    type: git
-    url: git@gitlab.igg.uni-bonn.de:hrl_software/steve-moma/steve_command_grounding.git
-    github: git@github.com:RiddheshMore/steve_command_grounding.git
-    version: dev

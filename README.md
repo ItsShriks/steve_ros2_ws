@@ -129,7 +129,7 @@ ros2 launch steve_navigation slam.launch.py use_sim_time:=true
 | `steve_navigation` | [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_navigation) · [GitHub](https://github.com/ItsShriks/steve_navigation) |
 | `steve_simulation` | [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_simulation) · [GitHub](https://github.com/ItsShriks/steve_simulation) |
 | `steve_perception` | [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_perception) · [GitHub](https://github.com/pratik-adhikari/steve_perception) |
-| `steve_command_grounding` | [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_command_grounding) · [GitHub](https://github.com/RiddheshMore/steve_command_grounding) |
+| `steve_command_grounding` | [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_command_grounding) · [GitHub](https://github.com/RiddheshMore/steve_command_grounding) (dev only) |
 | `steve_hardware_bringup` | [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_hardware_bringup) · [GitHub](https://github.com/ItsShriks/steve_hardware_bringup) |
 | `steve_manipulation` | [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-vis-mpc/steve_manipulation) · [GitHub](https://github.com/ItsShriks/steve_manipulation) (private, test only) |
 | `steve_wbc` | [GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-vis-mpc/steve_wbc) · [GitHub](https://github.com/ItsShriks/steve_wbc) (private, test only) |
@@ -161,7 +161,7 @@ Perception stack using the L515 RealSense camera for object detection, scene und
 ### `steve_command_grounding`
 **HRI & Semantics**  
 Natural language command understanding and grounding to robot actions, enabling semantic navigation and task execution.  
-[GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_command_grounding) · [GitHub](https://github.com/RiddheshMore/steve_command_grounding)
+[GitLab](https://gitlab.igg.uni-bonn.de/hrl_software/steve-moma/steve_command_grounding) · [GitHub](https://github.com/RiddheshMore/steve_command_grounding) (dev only)
 
 ### `steve_hardware_bringup`
 **Robot Startup**  
