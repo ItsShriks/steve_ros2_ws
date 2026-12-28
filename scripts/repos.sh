@@ -344,7 +344,8 @@ remove_stale_links() {
   local d n
   for d in "$WS_DIR/build" "$WS_DIR/install"; do
     [ -d "$d" ] || continue
-    n=$(find "$d" -xtype l -print -delete | wc -l)
+    # not `-xtype l`: GNU find only, macOS stops there with "unknown primary"
+    n=$(find "$d" -type l ! -exec test -e {} \; -print -delete | wc -l | tr -d ' ')
     [ "$n" -eq 0 ] || warn "removed $n dangling link(s) from ${d#"$WS_DIR"/}/ (files of the other branch)"
   done
 }
